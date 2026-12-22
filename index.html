@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f1">
+  <meta name="description" content="Explore os diagramas de Bode, os polos e os zeros dos três seletores de frequência estudados em Circuitos Elétricos I.">
+  <title>Laboratório de filtros | Circuitos Elétricos I</title>
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./estilo.css">
+  <script type="module" src="./laboratorio.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="largura barra-conteudo">
+      <a class="marca" href="#" aria-label="Início do Laboratório de filtros">
+        <span class="simbolo" aria-hidden="true">H</span>
+        <span>Laboratório de filtros</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#explorar">Explorar</a>
+        <a href="#interpretar">Como ler</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="largura">
+    <section class="abertura" aria-labelledby="titulo">
+      <div>
+        <p class="rotulo">Circuitos Elétricos I</p>
+        <h1 id="titulo">Resposta em<br class="quebra-titulo"> frequência</h1>
+      </div>
+      <p class="abertura-texto">Compare o que passa por cada filtro. Mova o cursor nas curvas ou ajuste a frequência para ler o ganho e a fase ponto a ponto.</p>
+    </section>
+
+    <section class="laboratorio" id="explorar" aria-labelledby="titulo-bode">
+      <div class="laboratorio-topo">
+        <div class="modos" role="group" aria-label="Filtro ou comparação">
+          <button type="button" data-modo="baixa" aria-pressed="true">Passa-baixa</button>
+          <button type="button" data-modo="alta" aria-pressed="false">Passa-alta</button>
+          <button type="button" data-modo="faixa" aria-pressed="false">Passa-faixa</button>
+          <button type="button" data-modo="todos" aria-pressed="false">Comparar</button>
+        </div>
+      </div>
+      <div class="laboratorio-corpo">
+        <div class="graficos">
+          <div class="graficos-topo">
+            <h2 id="titulo-bode">Diagrama de Bode</h2>
+            <div class="zoom" role="group" aria-label="Intervalo dos gráficos">
+              <button type="button" data-zoom="amplo" aria-pressed="true">Faixa ampla</button>
+              <button type="button" data-zoom="cortes" aria-pressed="false">Ver cortes</button>
+            </div>
+          </div>
+          <div class="plano">
+            <h3>Magnitude <span>(dB)</span></h3>
+            <canvas id="magnitude" aria-label="Curva de magnitude em decibéis. Use o controle de frequência para ler os valores."></canvas>
+          </div>
+          <div class="plano">
+            <h3>Fase <span>(°)</span></h3>
+            <canvas id="fase" aria-label="Curva de fase em graus. Use o controle de frequência para ler os valores."></canvas>
+          </div>
+          <div class="controle">
+            <label for="frequencia">Frequência (Hz)</label>
+            <input id="frequencia" type="range" min="0" max="1000" step="1" value="514">
+          </div>
+        </div>
+        <aside class="painel" aria-labelledby="titulo-leitura">
+          <h2 id="titulo-leitura">Leitura do cursor</h2>
+          <p class="frequencia-lida"><span id="valor-frequencia">159,15</span> <span>Hz</span></p>
+          <p class="angular" id="valor-angular">1.000,00 rad/s</p>
+          <div class="leituras" id="leituras"></div>
+          <div class="referencias-pontos">
+            <h3>Ir para um ponto</h3>
+            <div id="atalhos" class="atalhos"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="polos-secao" aria-labelledby="titulo-mapa">
+      <div class="mapa-coluna">
+        <h2 id="titulo-mapa">Polos e zeros</h2>
+        <div class="mapa">
+          <canvas id="mapa" aria-label="Mapa de polos e zeros no plano complexo. Os valores também aparecem ao lado."></canvas>
+          <ul class="legenda" aria-label="Símbolos do mapa">
+            <li><span aria-hidden="true">×</span> Polo</li>
+            <li><span aria-hidden="true">○</span> Zero</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dados-filtro">
+        <p class="rotulo">Função de transferência</p>
+        <h3 id="nome-filtro">Passa-baixa</h3>
+        <div id="formulas" class="formulas"></div>
+        <dl id="raizes" class="raizes"></dl>
+        <p id="explicacao" class="explicacao"></p>
+      </div>
+    </section>
+
+    <section class="interpretacao" id="interpretar" aria-labelledby="titulo-interpretar">
+      <div>
+        <p class="rotulo">Guia de leitura</p>
+        <h2 id="titulo-interpretar">O que observar<br> nas curvas</h2>
+      </div>
+      <div class="pontos-leitura">
+        <article>
+          <h3>Magnitude</h3>
+          <p>Um ganho de 0 dB preserva a amplitude. A linha de −3,01 dB marca a meia potência e indica os cortes.</p>
+        </article>
+        <article>
+          <h3>Fase</h3>
+          <p>Em 159,15 Hz, o passa-baixa tem fase de −45°, o passa-alta tem +45° e o passa-faixa tem fase zero.</p>
+        </article>
+        <article>
+          <h3>Polos e zeros</h3>
+          <p>O zero na origem bloqueia a componente contínua no passa-alta e no passa-faixa. O passa-baixa e o passa-alta compartilham o polo em −1000 s⁻¹.</p>
+        </article>
+      </div>
+    </section>
+    <noscript><p>Ative o JavaScript para usar os gráficos interativos.</p></noscript>
+  </main>
+  <footer class="rodape">
+    <div class="largura">
+      <span>Circuitos Elétricos I</span>
+      <span>Resposta calculada pelas funções de transferência do artigo.</span>
+    </div>
+  </footer>
+</body>
+</html>
